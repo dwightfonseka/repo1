@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Course Interest & Quote | Get Your Estimate Instantly</title>
-    <meta name="description" content="Calculate your course fee instantly and copy an enquiry message for easy contact.">
+    <!-- v1.0.1 - Triggering Redeploy -->
+    <meta name="description"
+        content="Calculate your course fee instantly and copy an enquiry message for easy contact.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -56,8 +59,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         h1 {
@@ -89,7 +99,8 @@
             color: var(--text-muted);
         }
 
-        select, input[type="number"] {
+        select,
+        input[type="number"] {
             width: 100%;
             background: var(--card-bg);
             border: 1px solid var(--border);
@@ -101,7 +112,8 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        select:focus, input[type="number"]:focus {
+        select:focus,
+        input[type="number"]:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
@@ -135,7 +147,7 @@
             color: var(--text-muted);
         }
 
-        .mode-option input:checked + label {
+        .mode-option input:checked+label {
             background-color: var(--primary);
             color: white;
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
@@ -211,6 +223,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -254,7 +267,11 @@
 
             <button class="btn-copy" id="btn-copy">
                 <span>Copy Enquiry Message</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
             </button>
         </div>
     </div>
@@ -273,10 +290,10 @@
             const courseOption = courseSelect.options[courseSelect.selectedIndex];
             const basePrice = parseFloat(courseOption.dataset.price);
             const pax = parseInt(paxInput.value) || 1;
-            
+
             let modeBonus = 1;
             let selectedMode = 'Online';
-            
+
             for (const input of modeInputs) {
                 if (input.checked) {
                     selectedMode = input.value;
@@ -286,7 +303,7 @@
 
             const total = basePrice * pax * modeBonus;
             displayPrice.textContent = `$${total.toFixed(0)}`;
-            
+
             return {
                 course: courseOption.text,
                 pax: pax,
@@ -303,7 +320,7 @@
         btnCopy.addEventListener('click', () => {
             const data = updateQuote();
             const message = `Hi! I'm interested in the "${data.course}" course.\n\nDetails:\n- Pax: ${data.pax}\n- Mode: ${data.mode}\n- Estimated Quote: $${data.total}\n\nPlease let me know the next steps. Thanks!`;
-            
+
             navigator.clipboard.writeText(message).then(() => {
                 showToast();
             });
@@ -318,4 +335,5 @@
         updateQuote();
     </script>
 </body>
+
 </html>
